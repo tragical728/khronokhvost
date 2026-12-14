@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Хронохвост &#8212; документация Хронохвост 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <script src="_static/documentation_options.js?v=e35015f7"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=9bfe3ffa"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="next" title="Модули" href="api.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Хронохвост<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Змейка на Python и Pygame. Голова ест яблоки и от этого растёт.
+Свой ход у игры один: <strong>хроносдвиг</strong>. Пока в кольце справа есть заряд,
+удержание пробела отменяет последние ходы. Так можно вынуть себя из тупика
+и даже отменить гибель, если нажать пробел, пока поле ещё мигает.</p>
+<p>Заряд тратится на каждый отменённый ход и пополняется яблоками.
+Полный заряд не бесконечный: цена шага вычитается из текущего запаса,
+а не берётся заново из старого снимка. Иначе одной полной шкалы хватило бы
+на всю партию.</p>
+<section id="id2">
+<h2>Как устроен код<a class="headerlink" href="#id2" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Правила не знают про окно. <code class="docutils literal notranslate"><span class="pre">Board</span></code> делает один ход, <code class="docutils literal notranslate"><span class="pre">ChronoShift</span></code>
+хранит снимки, <code class="docutils literal notranslate"><span class="pre">GameSession</span></code> считает попытки и время. <code class="docutils literal notranslate"><span class="pre">app</span></code> только
+читает клавиши, <code class="docutils literal notranslate"><span class="pre">render</span></code> только рисует. Поэтому тесты гоняют партию
+без экрана.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Модули</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-main">Точка входа</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.cli">Аргументы командной строки</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.settings">Настройки сложности</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.snake">Змейка</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.board">Поле</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.chrono">Хроносдвиг</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.session">Сессия</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.storage">Результаты</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.layout">Размеры окна</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.render">Отрисовка</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api.html#module-game.app">Окно Pygame</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">Хронохвост</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api.html">Модули</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+      <li>Next: <a href="api.html" title="следующая глава">Модули</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Быстрый поиск</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Danil Tragic.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/index.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

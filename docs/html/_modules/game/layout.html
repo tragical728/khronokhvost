@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>game.layout &#8212; документация Хронохвост 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=12dfc556" />
+    <script src="../../_static/documentation_options.js?v=e35015f7"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=9bfe3ffa"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код game.layout</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Размеры окна. Считает клетки в пикселях и не импортирует Pygame."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+
+<div class="viewcode-block" id="Layout">
+<a class="viewcode-back" href="../../api.html#game.layout.Layout">[документация]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Layout</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Геометрия одного кадра.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        cell: Сторона клетки в пикселях.</span>
+<span class="sd">        grid_width: Ширина поля в клетках.</span>
+<span class="sd">        grid_height: Высота поля в клетках.</span>
+<span class="sd">        board_x: Левый край поля.</span>
+<span class="sd">        board_y: Верхний край поля.</span>
+<span class="sd">        board_px: Квадрат, внутри которого поле выровнено по центру.</span>
+<span class="sd">        panel_x: Левый край боковой панели.</span>
+<span class="sd">        panel_y: Верхний край панели.</span>
+<span class="sd">        panel_w: Ширина панели.</span>
+<span class="sd">        panel_h: Высота панели.</span>
+<span class="sd">        window: Пара ``(ширина, высота)`` всего окна.</span>
+<span class="sd">        margin: Внешний отступ.</span>
+<span class="sd">    """</span>
+
+    <span class="n">cell</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">grid_width</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">grid_height</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">board_x</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">board_y</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">board_px</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">panel_x</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">panel_y</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">panel_w</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">panel_h</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">window</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">margin</span><span class="p">:</span> <span class="nb">int</span>
+
+<div class="viewcode-block" id="Layout.cell_top_left">
+<a class="viewcode-back" href="../../api.html#game.layout.Layout.cell_top_left">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cell_top_left</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Верхний левый угол клетки в пикселях.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x: Столбец.</span>
+<span class="sd">            y: Строка.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Пара ``(пиксель_x, пиксель_y)``.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">board_x</span> <span class="o">+</span> <span class="n">x</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">board_y</span> <span class="o">+</span> <span class="n">y</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">cell</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Layout.cell_center">
+<a class="viewcode-back" href="../../api.html#game.layout.Layout.cell_center">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cell_center</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Центр клетки в пикселях.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x: Столбец, можно дробный — так рисуются искры.</span>
+<span class="sd">            y: Строка.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Пара координат центра.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_x</span> <span class="o">+</span> <span class="n">x</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">cell</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">cell</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">board_y</span> <span class="o">+</span> <span class="n">y</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">cell</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">cell</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span>
+        <span class="p">)</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="compute_layout">
+<a class="viewcode-back" href="../../api.html#game.layout.compute_layout">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">compute_layout</span><span class="p">(</span><span class="n">grid_width</span><span class="p">,</span> <span class="n">grid_height</span><span class="p">,</span> <span class="n">board_px</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">panel_w</span><span class="o">=</span><span class="mi">280</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Подогнать размер клетки под поле и собрать окно.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        grid_width: Клеток по горизонтали.</span>
+<span class="sd">        grid_height: Клеток по вертикали.</span>
+<span class="sd">        board_px: Сторона квадрата, в который вписывается поле.</span>
+<span class="sd">        panel_w: Ширина панели счёта.</span>
+<span class="sd">        margin: Отступ от края окна.</span>
+<span class="sd">        gap: Зазор между полем и панелью.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Готовая геометрия.</span>
+<span class="sd">    """</span>
+
+    <span class="n">cell</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">board_px</span> <span class="o">//</span> <span class="n">grid_width</span><span class="p">,</span> <span class="n">board_px</span> <span class="o">//</span> <span class="n">grid_height</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">cell</span> <span class="o">&lt;</span> <span class="mi">8</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"слишком крупная сетка для окна"</span><span class="p">)</span>
+    <span class="n">used_w</span> <span class="o">=</span> <span class="n">cell</span> <span class="o">*</span> <span class="n">grid_width</span>
+    <span class="n">used_h</span> <span class="o">=</span> <span class="n">cell</span> <span class="o">*</span> <span class="n">grid_height</span>
+    <span class="n">board_x</span> <span class="o">=</span> <span class="n">margin</span> <span class="o">+</span> <span class="p">(</span><span class="n">board_px</span> <span class="o">-</span> <span class="n">used_w</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">board_y</span> <span class="o">=</span> <span class="n">margin</span> <span class="o">+</span> <span class="p">(</span><span class="n">board_px</span> <span class="o">-</span> <span class="n">used_h</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="n">width</span> <span class="o">=</span> <span class="n">margin</span> <span class="o">+</span> <span class="n">board_px</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">+</span> <span class="n">panel_w</span> <span class="o">+</span> <span class="n">margin</span>
+    <span class="n">height</span> <span class="o">=</span> <span class="n">margin</span> <span class="o">+</span> <span class="n">board_px</span> <span class="o">+</span> <span class="n">margin</span>
+    <span class="k">return</span> <span class="n">Layout</span><span class="p">(</span>
+        <span class="n">cell</span><span class="o">=</span><span class="n">cell</span><span class="p">,</span>
+        <span class="n">grid_width</span><span class="o">=</span><span class="n">grid_width</span><span class="p">,</span>
+        <span class="n">grid_height</span><span class="o">=</span><span class="n">grid_height</span><span class="p">,</span>
+        <span class="n">board_x</span><span class="o">=</span><span class="n">board_x</span><span class="p">,</span>
+        <span class="n">board_y</span><span class="o">=</span><span class="n">board_y</span><span class="p">,</span>
+        <span class="n">board_px</span><span class="o">=</span><span class="n">board_px</span><span class="p">,</span>
+        <span class="n">panel_x</span><span class="o">=</span><span class="n">margin</span> <span class="o">+</span> <span class="n">board_px</span> <span class="o">+</span> <span class="n">gap</span><span class="p">,</span>
+        <span class="n">panel_y</span><span class="o">=</span><span class="n">margin</span><span class="p">,</span>
+        <span class="n">panel_w</span><span class="o">=</span><span class="n">panel_w</span><span class="p">,</span>
+        <span class="n">panel_h</span><span class="o">=</span><span class="n">board_px</span><span class="p">,</span>
+        <span class="n">window</span><span class="o">=</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">),</span>
+        <span class="n">margin</span><span class="o">=</span><span class="n">margin</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Хронохвост</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">Модули</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Быстрый поиск</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Danil Tragic.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>game.chrono &#8212; документация Хронохвост 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=12dfc556" />
+    <script src="../../_static/documentation_options.js?v=e35015f7"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=9bfe3ffa"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код game.chrono</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Хроносдвиг: стек снимков поля и заряд отката."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">game.board</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoardState</span>
+
+
+<div class="viewcode-block" id="Frame">
+<a class="viewcode-back" href="../../api.html#game.chrono.Frame">[документация]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Frame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Один кадр истории.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        state: Поле в этот момент.</span>
+<span class="sd">        charge: Заряд после этого хода, ещё без платы за откат.</span>
+<span class="sd">    """</span>
+
+    <span class="n">state</span><span class="p">:</span> <span class="n">BoardState</span>
+    <span class="n">charge</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<div class="viewcode-block" id="ChronoShift">
+<a class="viewcode-back" href="../../api.html#game.chrono.ChronoShift">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">ChronoShift</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Память партии для отката последних ходов.</span>
+
+<span class="sd">    После каждого обычного хода в стек кладётся кадр. Откат снимает</span>
+<span class="sd">    верхний кадр и возвращает поле к предыдущему.</span>
+
+<span class="sd">    Заряд не копируется из старого кадра целиком. Из текущего запаса</span>
+<span class="sd">    вычитается цена шага и та прибавка, которую дало яблоко на</span>
+<span class="sd">    отменяемом ходе. Если брать заряд прямо из снимка, один и тот же</span>
+<span class="sd">    полный заряд позволял бы перемотать всю партию.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cost: Цена одного шага отката, доля от 0 до 1.</span>
+<span class="sd">        refill: Сколько заряда даёт яблоко.</span>
+<span class="sd">        capacity: Сколько кадров помнить. Более старые выбрасываются.</span>
+<span class="sd">        charge: Начальный заряд, обычно полный.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cost</span><span class="p">,</span> <span class="n">refill</span><span class="p">,</span> <span class="n">capacity</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">charge</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cost</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">cost</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">refill</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">refill</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span> <span class="o">=</span> <span class="n">capacity</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">charge</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">history</span> <span class="o">=</span> <span class="p">[]</span>
+
+<div class="viewcode-block" id="ChronoShift.reset">
+<a class="viewcode-back" href="../../api.html#game.chrono.ChronoShift.reset">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">charge</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Очистить историю и выставить заряд, например на новой попытке.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            charge: Заряд после сброса.</span>
+<span class="sd">        """</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">charge</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">history</span> <span class="o">=</span> <span class="p">[]</span></div>
+
+
+<div class="viewcode-block" id="ChronoShift.remember">
+<a class="viewcode-back" href="../../api.html#game.chrono.ChronoShift.remember">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remember</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">board</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Запомнить текущее поле вместе с текущим зарядом.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            board: Живое поле.</span>
+<span class="sd">        """</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">history</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">Frame</span><span class="p">(</span><span class="n">state</span><span class="o">=</span><span class="n">board</span><span class="o">.</span><span class="n">capture</span><span class="p">(),</span> <span class="n">charge</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span><span class="p">))</span>
+        <span class="n">extra</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">capacity</span>
+        <span class="k">if</span> <span class="n">extra</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">history</span><span class="p">[:</span><span class="n">extra</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="ChronoShift.can_rewind">
+<a class="viewcode-back" href="../../api.html#game.chrono.ChronoShift.can_rewind">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">can_rewind</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Можно ли отменить хотя бы один ход.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``True``, если в истории есть предыдущий кадр и хватает заряда.</span>
+<span class="sd">        """</span>
+
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">history</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="mi">2</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">+</span> <span class="mf">1e-9</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost</span></div>
+
+
+<div class="viewcode-block" id="ChronoShift.steps_left">
+<a class="viewcode-back" href="../../api.html#game.chrono.ChronoShift.steps_left">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">steps_left</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Сколько шагов отката ещё покроет заряд, без учёта яблок.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Целое число шагов. Ноль, если заряда меньше цены шага.</span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="mi">0</span>
+        <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ChronoShift.grant_apple">
+<a class="viewcode-back" href="../../api.html#game.chrono.ChronoShift.grant_apple">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">grant_apple</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Пополнить заряд после съеденного яблока. Выше 1.0 не поднимается."""</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">refill</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="ChronoShift.rewind">
+<a class="viewcode-back" href="../../api.html#game.chrono.ChronoShift.rewind">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rewind</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">board</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Отменить последний запомненный ход.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            board: Поле, которое нужно вернуть к предыдущему кадру.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``True``, если откат произошёл.</span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">can_rewind</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">False</span>
+        <span class="n">current</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">history</span><span class="o">.</span><span class="n">pop</span><span class="p">()</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">gained</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">charge</span> <span class="o">-</span> <span class="n">previous</span><span class="o">.</span><span class="n">charge</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">charge</span> <span class="o">-</span> <span class="n">gained</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">cost</span><span class="p">))</span>
+        <span class="n">board</span><span class="o">.</span><span class="n">restore</span><span class="p">(</span><span class="n">previous</span><span class="o">.</span><span class="n">state</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">True</span></div>
+</div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Хронохвост</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">Модули</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Быстрый поиск</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Danil Tragic.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Модули &#8212; документация Хронохвост 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=12dfc556" />
+    <script src="_static/documentation_options.js?v=e35015f7"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=9bfe3ffa"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+    <link rel="prev" title="Хронохвост" href="index.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="id1">
+<h1>Модули<a class="headerlink" href="#id1" title="Ссылка на этот заголовок">¶</a></h1>
+<section id="module-main">
+<span id="id2"></span><h2>Точка входа<a class="headerlink" href="#module-main" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Точка входа Хронохвоста.</p>
+<p>Запуск из корня проекта:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">main</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">player</span> <span class="n">Alex</span> <span class="o">--</span><span class="n">difficulty</span> <span class="n">hard</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/main.html#main"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#main.main" title="Link to this definition">¶</a></dt>
+<dd><p>Разобрать аргументы и открыть окно.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> – Аргументы без имени программы. <code class="docutils literal notranslate"><span class="pre">None</span></code> — взять из командной строки.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Код возврата процесса. <code class="docutils literal notranslate"><span class="pre">1</span></code>, если не установлен pygame.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-game.cli">
+<span id="id3"></span><h2>Аргументы командной строки<a class="headerlink" href="#module-game.cli" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Разбор аргументов командной строки.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="game.cli.build_parser">
+<span class="sig-prename descclassname"><span class="pre">game.cli.</span></span><span class="sig-name descname"><span class="pre">build_parser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/cli.html#build_parser"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.cli.build_parser" title="Link to this definition">¶</a></dt>
+<dd><p>Собрать разборщик аргументов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Настроенный <code class="docutils literal notranslate"><span class="pre">ArgumentParser</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.cli.parse_args">
+<span class="sig-prename descclassname"><span class="pre">game.cli.</span></span><span class="sig-name descname"><span class="pre">parse_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/cli.html#parse_args"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.cli.parse_args" title="Link to this definition">¶</a></dt>
+<dd><p>Разобрать аргументы запуска.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>argv</strong> – Список аргументов без имени программы. <code class="docutils literal notranslate"><span class="pre">None</span></code> — взять из sys.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пространство имён argparse с проверенными значениями.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.cli.session_from_args">
+<span class="sig-prename descclassname"><span class="pre">game.cli.</span></span><span class="sig-name descname"><span class="pre">session_from_args</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/cli.html#session_from_args"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.cli.session_from_args" title="Link to this definition">¶</a></dt>
+<dd><p>Собрать сессию из уже разобранных аргументов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>args</strong> – Результат <code class="docutils literal notranslate"><span class="pre">parse_args</span></code>.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Готовая <code class="docutils literal notranslate"><span class="pre">GameSession</span></code> на экране приветствия.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-game.settings">
+<span id="id4"></span><h2>Настройки сложности<a class="headerlink" href="#module-game.settings" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Параметры сложности и общие числа игры.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.settings.Difficulty">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.settings.</span></span><span class="sig-name descname"><span class="pre">Difficulty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ticks_per_second</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chrono_cost</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chrono_refill</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/settings.html#Difficulty"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.settings.Difficulty" title="Link to this definition">¶</a></dt>
+<dd><p>Набор правил для одного уровня сложности.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.settings.Difficulty.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#game.settings.Difficulty.name" title="Link to this definition">¶</a></dt>
+<dd><p>Ключ для командной строки: easy, normal или hard.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.settings.Difficulty.title">
+<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#game.settings.Difficulty.title" title="Link to this definition">¶</a></dt>
+<dd><p>Подпись на русском для боковой панели.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.settings.Difficulty.ticks_per_second">
+<span class="sig-name descname"><span class="pre">ticks_per_second</span></span><a class="headerlink" href="#game.settings.Difficulty.ticks_per_second" title="Link to this definition">¶</a></dt>
+<dd><p>Сколько ходов змейка делает за секунду.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.settings.Difficulty.grid_width">
+<span class="sig-name descname"><span class="pre">grid_width</span></span><a class="headerlink" href="#game.settings.Difficulty.grid_width" title="Link to this definition">¶</a></dt>
+<dd><p>Ширина поля в клетках.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.settings.Difficulty.grid_height">
+<span class="sig-name descname"><span class="pre">grid_height</span></span><a class="headerlink" href="#game.settings.Difficulty.grid_height" title="Link to this definition">¶</a></dt>
+<dd><p>Высота поля в клетках.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.settings.Difficulty.chrono_cost">
+<span class="sig-name descname"><span class="pre">chrono_cost</span></span><a class="headerlink" href="#game.settings.Difficulty.chrono_cost" title="Link to this definition">¶</a></dt>
+<dd><p>Доля заряда, которую съедает один шаг отката.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.settings.Difficulty.chrono_refill">
+<span class="sig-name descname"><span class="pre">chrono_refill</span></span><a class="headerlink" href="#game.settings.Difficulty.chrono_refill" title="Link to this definition">¶</a></dt>
+<dd><p>Доля заряда, которую возвращает съеденное яблоко.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.settings.get_difficulty">
+<span class="sig-prename descclassname"><span class="pre">game.settings.</span></span><span class="sig-name descname"><span class="pre">get_difficulty</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/settings.html#get_difficulty"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.settings.get_difficulty" title="Link to this definition">¶</a></dt>
+<dd><p>Вернуть сложность по имени из командной строки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – <code class="docutils literal notranslate"><span class="pre">easy</span></code>, <code class="docutils literal notranslate"><span class="pre">normal</span></code> или <code class="docutils literal notranslate"><span class="pre">hard</span></code>.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Настройки сложности.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>KeyError</strong> – Если такого уровня нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.settings.resolve_speed">
+<span class="sig-prename descclassname"><span class="pre">game.settings.</span></span><span class="sig-name descname"><span class="pre">resolve_speed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">difficulty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/settings.html#resolve_speed"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.settings.resolve_speed" title="Link to this definition">¶</a></dt>
+<dd><p>Выбрать скорость хода.</p>
+<p>Явно переданная скорость заменяет число из сложности.
+Размер поля при этом остаётся от выбранной сложности.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>difficulty</strong> – Выбранный уровень.</p></li>
+<li><p><strong>speed</strong> – Ходов в секунду или <code class="docutils literal notranslate"><span class="pre">None</span></code>, если игрок не задал флаг.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Сколько ходов змейка делает за секунду.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-game.snake">
+<span id="id5"></span><h2>Змейка<a class="headerlink" href="#module-game.snake" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Направление и тело змейки. Поле и яблоко сюда не входят.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.snake.Direction">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.snake.</span></span><span class="sig-name descname"><span class="pre">Direction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/snake.html#Direction"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.snake.Direction" title="Link to this definition">¶</a></dt>
+<dd><p>Куда смотрит голова. Ось Y растёт вниз, как на экране.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="game.snake.Direction.delta">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">delta</span></span><a class="headerlink" href="#game.snake.Direction.delta" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(dx,</span> <span class="pre">dy)</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Сдвиг клетки за один ход</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.snake.Direction.is_opposite">
+<span class="sig-name descname"><span class="pre">is_opposite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/snake.html#Direction.is_opposite"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.snake.Direction.is_opposite" title="Link to this definition">¶</a></dt>
+<dd><p>Проверить, что два курса смотрят друг на друга.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>other</strong> – Второе направление.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code>, если это разворот на 180 градусов.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.snake.Snake">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.snake.</span></span><span class="sig-name descname"><span class="pre">Snake</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/snake.html#Snake"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.snake.Snake" title="Link to this definition">¶</a></dt>
+<dd><p>Змейка: список клеток, голова — первый элемент.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>body</strong> – Клетки от головы к хвосту, каждая пара <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p></li>
+<li><p><strong>direction</strong> – Куда пойдёт голова на следующем ходе.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py property">
+<dt class="sig sig-object py" id="game.snake.Snake.head">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">head</span></span><a class="headerlink" href="#game.snake.Snake.head" title="Link to this definition">¶</a></dt>
+<dd><p>Клетка, в которой сейчас голова.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.snake.Snake.turn">
+<span class="sig-name descname"><span class="pre">turn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/snake.html#Snake.turn"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.snake.Snake.turn" title="Link to this definition">¶</a></dt>
+<dd><p>Поменять курс.</p>
+<p>Разворот назад игнорируется, если за головой уже есть хвост:
+иначе змейка сразу бы въехала в себя. Пока змейка из одной
+клетки, разворот безопасен.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>direction</strong> – Новый курс или <code class="docutils literal notranslate"><span class="pre">None</span></code>, если игрок ничего не жал.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.snake.Snake.next_head">
+<span class="sig-name descname"><span class="pre">next_head</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/snake.html#Snake.next_head"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.snake.Snake.next_head" title="Link to this definition">¶</a></dt>
+<dd><p>Клетка, куда голова встанет на следующем ходе.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.snake.Snake.step">
+<span class="sig-name descname"><span class="pre">step</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grow</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/snake.html#Snake.step"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.snake.Snake.step" title="Link to this definition">¶</a></dt>
+<dd><p>Сдвинуть змейку на одну клетку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>grow</strong> – Если <code class="docutils literal notranslate"><span class="pre">True</span></code>, хвост остаётся на месте и змейка длиннее.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.board">
+<span id="id6"></span><h2>Поле<a class="headerlink" href="#module-game.board" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Игровое поле: змейка, яблоко и один ход по правилам.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.board.BoardState">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.board.</span></span><span class="sig-name descname"><span class="pre">BoardState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">body</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#game.snake.Direction" title="game.snake.Direction"><span class="pre">Direction</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">apple</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">score</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">won</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/board.html#BoardState"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.board.BoardState" title="Link to this definition">¶</a></dt>
+<dd><p>Снимок поля, который можно восстановить при откате.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.board.BoardState.body">
+<span class="sig-name descname"><span class="pre">body</span></span><a class="headerlink" href="#game.board.BoardState.body" title="Link to this definition">¶</a></dt>
+<dd><p>Клетки змейки от головы к хвосту.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.board.BoardState.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#game.board.BoardState.direction" title="Link to this definition">¶</a></dt>
+<dd><p>Курс головы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#game.snake.Direction" title="game.snake.Direction">game.snake.Direction</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.board.BoardState.apple">
+<span class="sig-name descname"><span class="pre">apple</span></span><a class="headerlink" href="#game.board.BoardState.apple" title="Link to this definition">¶</a></dt>
+<dd><p>Клетка яблока или <code class="docutils literal notranslate"><span class="pre">None</span></code>, если поле заполнено.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.board.BoardState.score">
+<span class="sig-name descname"><span class="pre">score</span></span><a class="headerlink" href="#game.board.BoardState.score" title="Link to this definition">¶</a></dt>
+<dd><p>Очки на этот момент.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.board.BoardState.alive">
+<span class="sig-name descname"><span class="pre">alive</span></span><a class="headerlink" href="#game.board.BoardState.alive" title="Link to this definition">¶</a></dt>
+<dd><p>Жива ли змейка.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.board.BoardState.won">
+<span class="sig-name descname"><span class="pre">won</span></span><a class="headerlink" href="#game.board.BoardState.won" title="Link to this definition">¶</a></dt>
+<dd><p>Заполнено ли поле целиком.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.board.Board">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.board.</span></span><span class="sig-name descname"><span class="pre">Board</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rng</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snake</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/board.html#Board"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.board.Board" title="Link to this definition">¶</a></dt>
+<dd><p>Прямоугольное поле без отрисовки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>width</strong> – Ширина в клетках, не меньше 6.</p></li>
+<li><p><strong>height</strong> – Высота в клетках, не меньше 6.</p></li>
+<li><p><strong>rng</strong> – Генератор случайных чисел. Его передают снаружи,
+чтобы тесты могли зафиксировать положение яблок.</p></li>
+<li><p><strong>snake</strong> – Готовая змейка. Если не передана, появляется в центре.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.board.Board.place_apple">
+<span class="sig-name descname"><span class="pre">place_apple</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/board.html#Board.place_apple"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.board.Board.place_apple" title="Link to this definition">¶</a></dt>
+<dd><p>Поставить яблоко на случайную свободную клетку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Координаты яблока или <code class="docutils literal notranslate"><span class="pre">None</span></code>, если свободных клеток нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.board.Board.capture">
+<span class="sig-name descname"><span class="pre">capture</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/board.html#Board.capture"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.board.Board.capture" title="Link to this definition">¶</a></dt>
+<dd><p>Снять копию поля, не связанную с живыми списками.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.board.Board.restore">
+<span class="sig-name descname"><span class="pre">restore</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/board.html#Board.restore"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.board.Board.restore" title="Link to this definition">¶</a></dt>
+<dd><p>Вернуть поле к снимку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> – Снимок, который раньше вернул <code class="docutils literal notranslate"><span class="pre">capture</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.board.Board.tick">
+<span class="sig-name descname"><span class="pre">tick</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/board.html#Board.tick"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.board.Board.tick" title="Link to this definition">¶</a></dt>
+<dd><p>Сделать один ход.</p>
+<p>Хвост на этом же ходе освобождает клетку, поэтому встать
+на собственный хвост можно. Если ход съедает яблоко, хвост
+остаётся, и эта клетка уже занята.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>direction</strong> – Новый курс. <code class="docutils literal notranslate"><span class="pre">None</span></code> оставляет прежний.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">idle</span></code>, если партия уже кончилась; <code class="docutils literal notranslate"><span class="pre">dead</span></code> при ударе;
+<code class="docutils literal notranslate"><span class="pre">win</span></code>, если после яблока не осталось места; <code class="docutils literal notranslate"><span class="pre">eat</span></code>,
+если яблоко съедено; иначе <code class="docutils literal notranslate"><span class="pre">move</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.chrono">
+<span id="id7"></span><h2>Хроносдвиг<a class="headerlink" href="#module-game.chrono" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Хроносдвиг: стек снимков поля и заряд отката.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.chrono.Frame">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.chrono.</span></span><span class="sig-name descname"><span class="pre">Frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#game.board.BoardState" title="game.board.BoardState"><span class="pre">BoardState</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">charge</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#Frame"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.Frame" title="Link to this definition">¶</a></dt>
+<dd><p>Один кадр истории.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.chrono.Frame.state">
+<span class="sig-name descname"><span class="pre">state</span></span><a class="headerlink" href="#game.chrono.Frame.state" title="Link to this definition">¶</a></dt>
+<dd><p>Поле в этот момент.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#game.board.BoardState" title="game.board.BoardState">game.board.BoardState</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.chrono.Frame.charge">
+<span class="sig-name descname"><span class="pre">charge</span></span><a class="headerlink" href="#game.chrono.Frame.charge" title="Link to this definition">¶</a></dt>
+<dd><p>Заряд после этого хода, ещё без платы за откат.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.chrono.ChronoShift">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.chrono.</span></span><span class="sig-name descname"><span class="pre">ChronoShift</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cost</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">refill</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">400</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">charge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#ChronoShift"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.ChronoShift" title="Link to this definition">¶</a></dt>
+<dd><p>Память партии для отката последних ходов.</p>
+<p>После каждого обычного хода в стек кладётся кадр. Откат снимает
+верхний кадр и возвращает поле к предыдущему.</p>
+<p>Заряд не копируется из старого кадра целиком. Из текущего запаса
+вычитается цена шага и та прибавка, которую дало яблоко на
+отменяемом ходе. Если брать заряд прямо из снимка, один и тот же
+полный заряд позволял бы перемотать всю партию.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cost</strong> – Цена одного шага отката, доля от 0 до 1.</p></li>
+<li><p><strong>refill</strong> – Сколько заряда даёт яблоко.</p></li>
+<li><p><strong>capacity</strong> – Сколько кадров помнить. Более старые выбрасываются.</p></li>
+<li><p><strong>charge</strong> – Начальный заряд, обычно полный.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.chrono.ChronoShift.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">charge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#ChronoShift.reset"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.ChronoShift.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Очистить историю и выставить заряд, например на новой попытке.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>charge</strong> – Заряд после сброса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.chrono.ChronoShift.remember">
+<span class="sig-name descname"><span class="pre">remember</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#ChronoShift.remember"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.ChronoShift.remember" title="Link to this definition">¶</a></dt>
+<dd><p>Запомнить текущее поле вместе с текущим зарядом.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>board</strong> – Живое поле.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.chrono.ChronoShift.can_rewind">
+<span class="sig-name descname"><span class="pre">can_rewind</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#ChronoShift.can_rewind"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.ChronoShift.can_rewind" title="Link to this definition">¶</a></dt>
+<dd><p>Можно ли отменить хотя бы один ход.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">True</span></code>, если в истории есть предыдущий кадр и хватает заряда.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.chrono.ChronoShift.steps_left">
+<span class="sig-name descname"><span class="pre">steps_left</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#ChronoShift.steps_left"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.ChronoShift.steps_left" title="Link to this definition">¶</a></dt>
+<dd><p>Сколько шагов отката ещё покроет заряд, без учёта яблок.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Целое число шагов. Ноль, если заряда меньше цены шага.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.chrono.ChronoShift.grant_apple">
+<span class="sig-name descname"><span class="pre">grant_apple</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#ChronoShift.grant_apple"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.ChronoShift.grant_apple" title="Link to this definition">¶</a></dt>
+<dd><p>Пополнить заряд после съеденного яблока. Выше 1.0 не поднимается.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.chrono.ChronoShift.rewind">
+<span class="sig-name descname"><span class="pre">rewind</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">board</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/chrono.html#ChronoShift.rewind"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.chrono.ChronoShift.rewind" title="Link to this definition">¶</a></dt>
+<dd><p>Отменить последний запомненный ход.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>board</strong> – Поле, которое нужно вернуть к предыдущему кадру.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code>, если откат произошёл.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.session">
+<span id="id8"></span><h2>Сессия<a class="headerlink" href="#module-game.session" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Партия: попытки, скорость, откат и момент записи результата.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.session.Command">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.session.</span></span><span class="sig-name descname"><span class="pre">Command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">object</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rewind</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pause</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/session.html#Command"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.session.Command" title="Link to this definition">¶</a></dt>
+<dd><p>Что игрок сделал за один кадр. Поля независимы.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.session.Command.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#game.session.Command.direction" title="Link to this definition">¶</a></dt>
+<dd><p>Новый курс, если в этот кадр нажали стрелку или WASD.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>object</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.session.Command.rewind">
+<span class="sig-name descname"><span class="pre">rewind</span></span><a class="headerlink" href="#game.session.Command.rewind" title="Link to this definition">¶</a></dt>
+<dd><p>Удерживается ли пробел для отката.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.session.Command.start">
+<span class="sig-name descname"><span class="pre">start</span></span><a class="headerlink" href="#game.session.Command.start" title="Link to this definition">¶</a></dt>
+<dd><p>Начать партию с экрана приветствия.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.session.Command.pause">
+<span class="sig-name descname"><span class="pre">pause</span></span><a class="headerlink" href="#game.session.Command.pause" title="Link to this definition">¶</a></dt>
+<dd><p>Переключить паузу. Это разовое нажатие, не удержание.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.session.Command.quit">
+<span class="sig-name descname"><span class="pre">quit</span></span><a class="headerlink" href="#game.session.Command.quit" title="Link to this definition">¶</a></dt>
+<dd><p>Закрыть игру.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="game.session.GameSession">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.session.</span></span><span class="sig-name descname"><span class="pre">GameSession</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">difficulty</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">speed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attempts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">results_path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/session.html#GameSession"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.session.GameSession" title="Link to this definition">¶</a></dt>
+<dd><p>Одна игровая сессия от экрана приветствия до записи JSON.</p>
+<p>Окно только рисует эту сессию и передаёт ей команды. Счётчик
+кадров и правила живут здесь, поэтому их можно гонять из теста
+без Pygame.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>player</strong> – Имя игрока для панели и файла результатов.</p></li>
+<li><p><strong>difficulty</strong> – Выбранная сложность.</p></li>
+<li><p><strong>speed</strong> – Ходов в секунду.</p></li>
+<li><p><strong>attempts</strong> – Сколько жизней дано на сессию.</p></li>
+<li><p><strong>results_path</strong> – Куда дописать JSON по окончании.</p></li>
+<li><p><strong>seed</strong> – Зерно случайных яблок. <code class="docutils literal notranslate"><span class="pre">None</span></code> — системный генератор.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.session.GameSession.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/session.html#GameSession.start"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.session.GameSession.start" title="Link to this definition">¶</a></dt>
+<dd><p>Уйти с экрана приветствия и запустить время партии.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.session.GameSession.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/session.html#GameSession.update"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.session.GameSession.update" title="Link to this definition">¶</a></dt>
+<dd><p>Продвинуть сессию на один кадр.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dt</strong> – Секунды с прошлого кадра.</p></li>
+<li><p><strong>command</strong> – Ввод за этот кадр.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.session.GameSession.to_record">
+<span class="sig-name descname"><span class="pre">to_record</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/session.html#GameSession.to_record"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.session.GameSession.to_record" title="Link to this definition">¶</a></dt>
+<dd><p>Собрать словарь, который пишется в JSON.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>игрок, время, сложность, очки, попытки и откаты.</p>
+</dd>
+<dt class="field-even">Тип результата<span class="colon">:</span></dt>
+<dd class="field-even"><p>Итог сессии</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.storage">
+<span id="id9"></span><h2>Результаты<a class="headerlink" href="#module-game.storage" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Запись результатов партии в JSON.</p>
+<dl class="py exception">
+<dt class="sig sig-object py" id="game.storage.StorageError">
+<em class="property"><span class="pre">exception</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.storage.</span></span><span class="sig-name descname"><span class="pre">StorageError</span></span><a class="reference internal" href="_modules/game/storage.html#StorageError"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.storage.StorageError" title="Link to this definition">¶</a></dt>
+<dd><p>Файл результатов есть, но прочитать его как список записей нельзя.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.storage.append_result">
+<span class="sig-prename descclassname"><span class="pre">game.storage.</span></span><span class="sig-name descname"><span class="pre">append_result</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/storage.html#append_result"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.storage.append_result" title="Link to this definition">¶</a></dt>
+<dd><p>Добавить одну партию в JSON-файл.</p>
+<p>Файл хранит список объектов. Если файла ещё нет, он создаётся
+вместе с папками. Старые записи не затираются.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – Куда писать. Относительный путь считается от текущей папки.</p></li>
+<li><p><strong>record</strong> – Словарь с итогом партии. Должен переживать <code class="docutils literal notranslate"><span class="pre">json.dumps</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Путь, в который записали файл.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#game.storage.StorageError" title="game.storage.StorageError"><strong>StorageError</strong></a> – Файл уже существует, но это не JSON-список.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.storage.load_results">
+<span class="sig-prename descclassname"><span class="pre">game.storage.</span></span><span class="sig-name descname"><span class="pre">load_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/storage.html#load_results"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.storage.load_results" title="Link to this definition">¶</a></dt>
+<dd><p>Прочитать сохранённые партии.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> – JSON-файл. Если его нет, возвращается пустой список.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Список словарей.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#game.storage.StorageError" title="game.storage.StorageError"><strong>StorageError</strong></a> – Файл есть, но формат не тот.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.storage.best_for_player">
+<span class="sig-prename descclassname"><span class="pre">game.storage.</span></span><span class="sig-name descname"><span class="pre">best_for_player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/storage.html#best_for_player"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.storage.best_for_player" title="Link to this definition">¶</a></dt>
+<dd><p>Найти лучший сохранённый счёт этого игрока.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> – JSON со списком партий.</p></li>
+<li><p><strong>player</strong> – Имя, как оно записано в поле <code class="docutils literal notranslate"><span class="pre">player</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Максимальный счёт или <code class="docutils literal notranslate"><span class="pre">None</span></code>, если партий ещё не было.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-game.layout">
+<span id="id10"></span><h2>Размеры окна<a class="headerlink" href="#module-game.layout" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Размеры окна. Считает клетки в пикселях и не импортирует Pygame.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.layout.Layout">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.layout.</span></span><span class="sig-name descname"><span class="pre">Layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">board_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">board_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">board_px</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">panel_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">panel_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">panel_w</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">panel_h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">window</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/layout.html#Layout"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.layout.Layout" title="Link to this definition">¶</a></dt>
+<dd><p>Геометрия одного кадра.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.cell">
+<span class="sig-name descname"><span class="pre">cell</span></span><a class="headerlink" href="#game.layout.Layout.cell" title="Link to this definition">¶</a></dt>
+<dd><p>Сторона клетки в пикселях.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.grid_width">
+<span class="sig-name descname"><span class="pre">grid_width</span></span><a class="headerlink" href="#game.layout.Layout.grid_width" title="Link to this definition">¶</a></dt>
+<dd><p>Ширина поля в клетках.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.grid_height">
+<span class="sig-name descname"><span class="pre">grid_height</span></span><a class="headerlink" href="#game.layout.Layout.grid_height" title="Link to this definition">¶</a></dt>
+<dd><p>Высота поля в клетках.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.board_x">
+<span class="sig-name descname"><span class="pre">board_x</span></span><a class="headerlink" href="#game.layout.Layout.board_x" title="Link to this definition">¶</a></dt>
+<dd><p>Левый край поля.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.board_y">
+<span class="sig-name descname"><span class="pre">board_y</span></span><a class="headerlink" href="#game.layout.Layout.board_y" title="Link to this definition">¶</a></dt>
+<dd><p>Верхний край поля.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.board_px">
+<span class="sig-name descname"><span class="pre">board_px</span></span><a class="headerlink" href="#game.layout.Layout.board_px" title="Link to this definition">¶</a></dt>
+<dd><p>Квадрат, внутри которого поле выровнено по центру.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.panel_x">
+<span class="sig-name descname"><span class="pre">panel_x</span></span><a class="headerlink" href="#game.layout.Layout.panel_x" title="Link to this definition">¶</a></dt>
+<dd><p>Левый край боковой панели.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.panel_y">
+<span class="sig-name descname"><span class="pre">panel_y</span></span><a class="headerlink" href="#game.layout.Layout.panel_y" title="Link to this definition">¶</a></dt>
+<dd><p>Верхний край панели.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.panel_w">
+<span class="sig-name descname"><span class="pre">panel_w</span></span><a class="headerlink" href="#game.layout.Layout.panel_w" title="Link to this definition">¶</a></dt>
+<dd><p>Ширина панели.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.panel_h">
+<span class="sig-name descname"><span class="pre">panel_h</span></span><a class="headerlink" href="#game.layout.Layout.panel_h" title="Link to this definition">¶</a></dt>
+<dd><p>Высота панели.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.window">
+<span class="sig-name descname"><span class="pre">window</span></span><a class="headerlink" href="#game.layout.Layout.window" title="Link to this definition">¶</a></dt>
+<dd><p>Пара <code class="docutils literal notranslate"><span class="pre">(ширина,</span> <span class="pre">высота)</span></code> всего окна.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="game.layout.Layout.margin">
+<span class="sig-name descname"><span class="pre">margin</span></span><a class="headerlink" href="#game.layout.Layout.margin" title="Link to this definition">¶</a></dt>
+<dd><p>Внешний отступ.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.layout.Layout.cell_top_left">
+<span class="sig-name descname"><span class="pre">cell_top_left</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/layout.html#Layout.cell_top_left"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.layout.Layout.cell_top_left" title="Link to this definition">¶</a></dt>
+<dd><p>Верхний левый угол клетки в пикселях.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – Столбец.</p></li>
+<li><p><strong>y</strong> – Строка.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пара <code class="docutils literal notranslate"><span class="pre">(пиксель_x,</span> <span class="pre">пиксель_y)</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="game.layout.Layout.cell_center">
+<span class="sig-name descname"><span class="pre">cell_center</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/layout.html#Layout.cell_center"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.layout.Layout.cell_center" title="Link to this definition">¶</a></dt>
+<dd><p>Центр клетки в пикселях.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> – Столбец, можно дробный — так рисуются искры.</p></li>
+<li><p><strong>y</strong> – Строка.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Пара координат центра.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="game.layout.compute_layout">
+<span class="sig-prename descclassname"><span class="pre">game.layout.</span></span><span class="sig-name descname"><span class="pre">compute_layout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid_width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">grid_height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">board_px</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">640</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">panel_w</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">280</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">28</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/layout.html#compute_layout"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.layout.compute_layout" title="Link to this definition">¶</a></dt>
+<dd><p>Подогнать размер клетки под поле и собрать окно.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid_width</strong> – Клеток по горизонтали.</p></li>
+<li><p><strong>grid_height</strong> – Клеток по вертикали.</p></li>
+<li><p><strong>board_px</strong> – Сторона квадрата, в который вписывается поле.</p></li>
+<li><p><strong>panel_w</strong> – Ширина панели счёта.</p></li>
+<li><p><strong>margin</strong> – Отступ от края окна.</p></li>
+<li><p><strong>gap</strong> – Зазор между полем и панелью.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Готовая геометрия.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-game.render">
+<span id="id11"></span><h2>Отрисовка<a class="headerlink" href="#module-game.render" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Окно Хронохвоста: поле, змейка, панель и экраны.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="game.render.Renderer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">game.render.</span></span><span class="sig-name descname"><span class="pre">Renderer</span></span><a class="reference internal" href="_modules/game/render.html#Renderer"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.render.Renderer" title="Link to this definition">¶</a></dt>
+<dd><p>Рисует один кадр. Правила игры не меняет.</p>
+<p>Шрифт PT Sans лежит рядом с модулем, чтобы кириллица
+выглядела одинаково на macOS, Windows и Linux.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="game.render.Renderer.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">session</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layout</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/render.html#Renderer.draw"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.render.Renderer.draw" title="Link to this definition">¶</a></dt>
+<dd><p>Нарисовать сессию на поверхность.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>screen</strong> – Поверхность Pygame размером с окно.</p></li>
+<li><p><strong>session</strong> – Текущая <code class="docutils literal notranslate"><span class="pre">GameSession</span></code>.</p></li>
+<li><p><strong>layout</strong> – Геометрия из <code class="docutils literal notranslate"><span class="pre">compute_layout</span></code>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="module-game.app">
+<span id="pygame"></span><h2>Окно Pygame<a class="headerlink" href="#module-game.app" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Цикл Pygame: читает клавиши и просит сессию обновиться.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="game.app.run">
+<span class="sig-prename descclassname"><span class="pre">game.app.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">session</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/game/app.html#run"><span class="viewcode-link"><span class="pre">[исходный</span> <span class="pre">код]</span></span></a><a class="headerlink" href="#game.app.run" title="Link to this definition">¶</a></dt>
+<dd><p>Открыть окно и крутить партию, пока игрок его не закроет.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>session</strong> – Уже собранная сессия на экране приветствия.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">Хронохвост</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Модули</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#module-main">Точка входа</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.cli">Аргументы командной строки</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.settings">Настройки сложности</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.snake">Змейка</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.board">Поле</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.chrono">Хроносдвиг</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.session">Сессия</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.storage">Результаты</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.layout">Размеры окна</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.render">Отрисовка</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#module-game.app">Окно Pygame</a></li>
+</ul>
+</li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="index.html" title="предыдущая глава">Хронохвост</a></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Быстрый поиск</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Danil Tragic.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+      |
+      <a href="_sources/api.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

@@ -1,0 +1,18 @@
+[
+  {
+    "player": "Alex",
+    "played_at": "2026-12-14T20:34:47+03:00",
+    "difficulty": "normal",
+    "speed": 10.0,
+    "score": 50,
+    "last_score": 50,
+    "attempts_total": 3,
+    "attempts_left": 3,
+    "deaths": 0,
+    "max_length": 8,
+    "apples": 5,
+    "rewinds": 5,
+    "duration_sec": 8.2,
+    "outcome": "quit"
+  }
+]

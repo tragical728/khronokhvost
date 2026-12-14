@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>game.board &#8212; документация Хронохвост 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=12dfc556" />
+    <script src="../../_static/documentation_options.js?v=e35015f7"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=9bfe3ffa"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код game.board</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Игровое поле: змейка, яблоко и один ход по правилам."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">game.settings</span><span class="w"> </span><span class="kn">import</span> <span class="n">POINTS_PER_APPLE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">game.snake</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Snake</span>
+
+
+<div class="viewcode-block" id="BoardState">
+<a class="viewcode-back" href="../../api.html#game.board.BoardState">[документация]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BoardState</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Снимок поля, который можно восстановить при откате.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        body: Клетки змейки от головы к хвосту.</span>
+<span class="sd">        direction: Курс головы.</span>
+<span class="sd">        apple: Клетка яблока или ``None``, если поле заполнено.</span>
+<span class="sd">        score: Очки на этот момент.</span>
+<span class="sd">        alive: Жива ли змейка.</span>
+<span class="sd">        won: Заполнено ли поле целиком.</span>
+<span class="sd">    """</span>
+
+    <span class="n">body</span><span class="p">:</span> <span class="nb">tuple</span>
+    <span class="n">direction</span><span class="p">:</span> <span class="n">Direction</span>
+    <span class="n">apple</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">tuple</span><span class="p">]</span>
+    <span class="n">score</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">alive</span><span class="p">:</span> <span class="nb">bool</span>
+    <span class="n">won</span><span class="p">:</span> <span class="nb">bool</span></div>
+
+
+
+<div class="viewcode-block" id="Board">
+<a class="viewcode-back" href="../../api.html#game.board.Board">[документация]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Board</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Прямоугольное поле без отрисовки.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        width: Ширина в клетках, не меньше 6.</span>
+<span class="sd">        height: Высота в клетках, не меньше 6.</span>
+<span class="sd">        rng: Генератор случайных чисел. Его передают снаружи,</span>
+<span class="sd">            чтобы тесты могли зафиксировать положение яблок.</span>
+<span class="sd">        snake: Готовая змейка. Если не передана, появляется в центре.</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">rng</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">snake</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="mi">6</span> <span class="ow">or</span> <span class="n">height</span> <span class="o">&lt;</span> <span class="mi">6</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"поле должно быть хотя бы 6 на 6"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="n">width</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">=</span> <span class="n">height</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">rng</span> <span class="o">=</span> <span class="n">rng</span> <span class="ow">or</span> <span class="n">random</span><span class="o">.</span><span class="n">Random</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">snake</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">center_x</span> <span class="o">=</span> <span class="n">width</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">center_y</span> <span class="o">=</span> <span class="n">height</span> <span class="o">//</span> <span class="mi">2</span>
+            <span class="n">snake</span> <span class="o">=</span> <span class="n">Snake</span><span class="p">(</span>
+                <span class="p">[</span>
+                    <span class="p">(</span><span class="n">center_x</span><span class="p">,</span> <span class="n">center_y</span><span class="p">),</span>
+                    <span class="p">(</span><span class="n">center_x</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">center_y</span><span class="p">),</span>
+                    <span class="p">(</span><span class="n">center_x</span> <span class="o">-</span> <span class="mi">2</span><span class="p">,</span> <span class="n">center_y</span><span class="p">),</span>
+                <span class="p">],</span>
+                <span class="n">Direction</span><span class="o">.</span><span class="n">RIGHT</span><span class="p">,</span>
+            <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">snake</span> <span class="o">=</span> <span class="n">snake</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">score</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alive</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">won</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">apple</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">place_apple</span><span class="p">()</span>
+
+<div class="viewcode-block" id="Board.place_apple">
+<a class="viewcode-back" href="../../api.html#game.board.Board.place_apple">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">place_apple</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Поставить яблоко на случайную свободную клетку.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            Координаты яблока или ``None``, если свободных клеток нет.</span>
+<span class="sd">        """</span>
+
+        <span class="n">occupied</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>
+        <span class="n">free</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">y</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">occupied</span>
+        <span class="p">]</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">free</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">free</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Board.capture">
+<a class="viewcode-back" href="../../api.html#game.board.Board.capture">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">capture</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Снять копию поля, не связанную с живыми списками."""</span>
+
+        <span class="n">apple</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">apple</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">apple</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">BoardState</span><span class="p">(</span>
+            <span class="n">body</span><span class="o">=</span><span class="nb">tuple</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">body</span><span class="p">),</span>
+            <span class="n">direction</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">direction</span><span class="p">,</span>
+            <span class="n">apple</span><span class="o">=</span><span class="n">apple</span><span class="p">,</span>
+            <span class="n">score</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">score</span><span class="p">,</span>
+            <span class="n">alive</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">alive</span><span class="p">,</span>
+            <span class="n">won</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">won</span><span class="p">,</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Board.restore">
+<a class="viewcode-back" href="../../api.html#game.board.Board.restore">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Вернуть поле к снимку.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            state: Снимок, который раньше вернул ``capture``.</span>
+<span class="sd">        """</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">body</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">direction</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">direction</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">apple</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">state</span><span class="o">.</span><span class="n">apple</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">state</span><span class="o">.</span><span class="n">apple</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">score</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">score</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">alive</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">alive</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">won</span> <span class="o">=</span> <span class="n">state</span><span class="o">.</span><span class="n">won</span></div>
+
+
+<div class="viewcode-block" id="Board.tick">
+<a class="viewcode-back" href="../../api.html#game.board.Board.tick">[документация]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tick</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Сделать один ход.</span>
+
+<span class="sd">        Хвост на этом же ходе освобождает клетку, поэтому встать</span>
+<span class="sd">        на собственный хвост можно. Если ход съедает яблоко, хвост</span>
+<span class="sd">        остаётся, и эта клетка уже занята.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            direction: Новый курс. ``None`` оставляет прежний.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            ``idle``, если партия уже кончилась; ``dead`` при ударе;</span>
+<span class="sd">            ``win``, если после яблока не осталось места; ``eat``,</span>
+<span class="sd">            если яблоко съедено; иначе ``move``.</span>
+<span class="sd">        """</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">alive</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">won</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"idle"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
+        <span class="n">nxt</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">next_head</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_inside</span><span class="p">(</span><span class="n">nxt</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">alive</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="s2">"dead"</span>
+        <span class="n">will_eat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">apple</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">nxt</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">apple</span>
+        <span class="n">solid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">body</span> <span class="k">if</span> <span class="n">will_eat</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">body</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">nxt</span> <span class="ow">in</span> <span class="n">solid</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">alive</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="k">return</span> <span class="s2">"dead"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">snake</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">grow</span><span class="o">=</span><span class="n">will_eat</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">will_eat</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"move"</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">score</span> <span class="o">+=</span> <span class="n">POINTS_PER_APPLE</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">apple</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">place_apple</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">apple</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">won</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">return</span> <span class="s2">"win"</span>
+        <span class="k">return</span> <span class="s2">"eat"</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_inside</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cell</span><span class="p">):</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">cell</span>
+        <span class="k">return</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="ow">and</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span></div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Хронохвост</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">Модули</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Быстрый поиск</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Danil Tragic.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

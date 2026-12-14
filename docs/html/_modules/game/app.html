@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>game.app &#8212; документация Хронохвост 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=12dfc556" />
+    <script src="../../_static/documentation_options.js?v=e35015f7"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=9bfe3ffa"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код game.app</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Цикл Pygame: читает клавиши и просит сессию обновиться."""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pygame</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">game.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">compute_layout</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">game.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">Renderer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">game.session</span><span class="w"> </span><span class="kn">import</span> <span class="n">Command</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">game.snake</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span>
+
+
+<div class="viewcode-block" id="run">
+<a class="viewcode-back" href="../../api.html#game.app.run">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="n">session</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Открыть окно и крутить партию, пока игрок его не закроет.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Уже собранная сессия на экране приветствия.</span>
+<span class="sd">    """</span>
+
+    <span class="n">pygame</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+    <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">set_caption</span><span class="p">(</span><span class="s2">"Хронохвост — </span><span class="si">{0}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">player</span><span class="p">))</span>
+    <span class="n">layout</span> <span class="o">=</span> <span class="n">compute_layout</span><span class="p">(</span><span class="n">session</span><span class="o">.</span><span class="n">difficulty</span><span class="o">.</span><span class="n">grid_width</span><span class="p">,</span> <span class="n">session</span><span class="o">.</span><span class="n">difficulty</span><span class="o">.</span><span class="n">grid_height</span><span class="p">)</span>
+    <span class="n">screen</span> <span class="o">=</span> <span class="n">_open_window</span><span class="p">(</span><span class="n">layout</span><span class="o">.</span><span class="n">window</span><span class="p">)</span>
+    <span class="n">clock</span> <span class="o">=</span> <span class="n">pygame</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">Clock</span><span class="p">()</span>
+    <span class="n">renderer</span> <span class="o">=</span> <span class="n">Renderer</span><span class="p">()</span>
+    <span class="n">space_lock</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">clock</span><span class="o">.</span><span class="n">tick</span><span class="p">(</span><span class="mi">60</span><span class="p">)</span> <span class="o">/</span> <span class="mf">1000.0</span>
+        <span class="n">command</span><span class="p">,</span> <span class="n">space_lock</span> <span class="o">=</span> <span class="n">_read_command</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">space_lock</span><span class="p">)</span>
+        <span class="n">session</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span>
+        <span class="n">renderer</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">screen</span><span class="p">,</span> <span class="n">session</span><span class="p">,</span> <span class="n">layout</span><span class="p">)</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">flip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">session</span><span class="o">.</span><span class="n">quit_requested</span><span class="p">:</span>
+            <span class="k">break</span>
+    <span class="n">pygame</span><span class="o">.</span><span class="n">quit</span><span class="p">()</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_open_window</span><span class="p">(</span><span class="n">size</span><span class="p">):</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">pygame</span><span class="o">.</span><span class="n">SCALED</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">pygame</span><span class="o">.</span><span class="n">error</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">pygame</span><span class="o">.</span><span class="n">display</span><span class="o">.</span><span class="n">set_mode</span><span class="p">(</span><span class="n">size</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_command</span><span class="p">(</span><span class="n">session</span><span class="p">,</span> <span class="n">space_lock</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Собрать ввод за кадр.</span>
+
+<span class="sd">    Пробел на приветствии начинает игру и не должен в тот же миг</span>
+<span class="sd">    отматывать время. Поэтому после старта откат включится,</span>
+<span class="sd">    только когда пробел отпустят и нажмут снова.</span>
+
+<span class="sd">    WASD читается и по символу, и по сканкоду: на русской раскладке</span>
+<span class="sd">    буква другая, а физическая клавиша та же.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        session: Текущая сессия, от её фазы зависит смысл пробела.</span>
+<span class="sd">        space_lock: ``True``, пока пробел, которым начали игру, не отпущен.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Пара из команды и нового значения ``space_lock``.</span>
+<span class="sd">    """</span>
+
+    <span class="n">command</span> <span class="o">=</span> <span class="n">Command</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">event</span> <span class="ow">in</span> <span class="n">pygame</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">get</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">QUIT</span><span class="p">:</span>
+            <span class="n">command</span><span class="o">.</span><span class="n">quit</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="k">elif</span> <span class="n">event</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">KEYDOWN</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">event</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">K_ESCAPE</span><span class="p">:</span>
+                <span class="n">command</span><span class="o">.</span><span class="n">quit</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">elif</span> <span class="n">event</span><span class="o">.</span><span class="n">key</span> <span class="o">==</span> <span class="n">pygame</span><span class="o">.</span><span class="n">K_p</span><span class="p">:</span>
+                <span class="n">command</span><span class="o">.</span><span class="n">pause</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">elif</span> <span class="n">event</span><span class="o">.</span><span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="n">pygame</span><span class="o">.</span><span class="n">K_RETURN</span><span class="p">,</span> <span class="n">pygame</span><span class="o">.</span><span class="n">K_SPACE</span><span class="p">)</span> <span class="ow">and</span> <span class="n">session</span><span class="o">.</span><span class="n">phase</span> <span class="o">==</span> <span class="s2">"menu"</span><span class="p">:</span>
+                <span class="n">command</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">space_lock</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">direction</span> <span class="o">=</span> <span class="n">_direction_from_event</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">direction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">command</span><span class="o">.</span><span class="n">direction</span> <span class="o">=</span> <span class="n">direction</span>
+    <span class="n">space_down</span> <span class="o">=</span> <span class="nb">bool</span><span class="p">(</span><span class="n">pygame</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">get_pressed</span><span class="p">()[</span><span class="n">pygame</span><span class="o">.</span><span class="n">K_SPACE</span><span class="p">])</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">space_down</span><span class="p">:</span>
+        <span class="n">space_lock</span> <span class="o">=</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="n">space_down</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">space_lock</span> <span class="ow">and</span> <span class="n">session</span><span class="o">.</span><span class="n">phase</span> <span class="o">!=</span> <span class="s2">"menu"</span><span class="p">:</span>
+        <span class="n">command</span><span class="o">.</span><span class="n">rewind</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="k">return</span> <span class="n">command</span><span class="p">,</span> <span class="n">space_lock</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_direction_from_event</span><span class="p">(</span><span class="n">event</span><span class="p">):</span>
+    <span class="n">by_key</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_UP</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">UP</span><span class="p">,</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_DOWN</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">DOWN</span><span class="p">,</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_LEFT</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">LEFT</span><span class="p">,</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_RIGHT</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">RIGHT</span><span class="p">,</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_w</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">UP</span><span class="p">,</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_a</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">LEFT</span><span class="p">,</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_s</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">DOWN</span><span class="p">,</span>
+        <span class="n">pygame</span><span class="o">.</span><span class="n">K_d</span><span class="p">:</span> <span class="n">Direction</span><span class="o">.</span><span class="n">RIGHT</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">found</span> <span class="o">=</span> <span class="n">by_key</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">event</span><span class="o">.</span><span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">found</span>
+    <span class="n">by_scan</span> <span class="o">=</span> <span class="n">_scan_directions</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">by_scan</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">getattr</span><span class="p">(</span><span class="n">event</span><span class="p">,</span> <span class="s2">"scancode"</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scan_directions</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">_scan_directions</span><span class="o">.</span><span class="n">cache</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="p">(</span><span class="s2">"KSCAN_W"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">UP</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"KSCAN_A"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">LEFT</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"KSCAN_S"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">DOWN</span><span class="p">),</span>
+            <span class="p">(</span><span class="s2">"KSCAN_D"</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">RIGHT</span><span class="p">),</span>
+        <span class="p">)</span>
+        <span class="n">cache</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">direction</span> <span class="ow">in</span> <span class="n">pairs</span><span class="p">:</span>
+            <span class="n">code</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">pygame</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">code</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">cache</span><span class="p">[</span><span class="n">code</span><span class="p">]</span> <span class="o">=</span> <span class="n">direction</span>
+        <span class="n">_scan_directions</span><span class="o">.</span><span class="n">cache</span> <span class="o">=</span> <span class="n">cache</span>
+    <span class="k">return</span> <span class="n">_scan_directions</span><span class="o">.</span><span class="n">cache</span>
+
+
+<span class="n">_scan_directions</span><span class="o">.</span><span class="n">cache</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Хронохвост</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">Модули</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Быстрый поиск</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Danil Tragic.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>

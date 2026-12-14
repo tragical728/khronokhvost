@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>game.settings &#8212; документация Хронохвост 1.0.0</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=12dfc556" />
+    <script src="../../_static/documentation_options.js?v=e35015f7"></script>
+    <script src="../../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=9bfe3ffa"></script>
+    <link rel="index" title="Алфавитный указатель" href="../../genindex.html" />
+    <link rel="search" title="Поиск" href="../../search.html" />
+   
+  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <h1>Исходный код game.settings</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Параметры сложности и общие числа игры."""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+
+
+<span class="c1"># Очки за одно яблоко. Длина змейки считается отдельно.</span>
+<span class="n">POINTS_PER_APPLE</span> <span class="o">=</span> <span class="mi">10</span>
+
+<span class="c1"># Как часто можно отматывать ход, пока пробел удерживают.</span>
+<span class="n">REWIND_INTERVAL</span> <span class="o">=</span> <span class="mf">0.05</span>
+
+<span class="c1"># Сколько секунд мигает поле после гибели, пока откат ещё возможен.</span>
+<span class="n">DEATH_PAUSE</span> <span class="o">=</span> <span class="mf">0.7</span>
+
+
+<div class="viewcode-block" id="Difficulty">
+<a class="viewcode-back" href="../../api.html#game.settings.Difficulty">[документация]</a>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Difficulty</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Набор правил для одного уровня сложности.</span>
+
+<span class="sd">    Attributes:</span>
+<span class="sd">        name: Ключ для командной строки: easy, normal или hard.</span>
+<span class="sd">        title: Подпись на русском для боковой панели.</span>
+<span class="sd">        ticks_per_second: Сколько ходов змейка делает за секунду.</span>
+<span class="sd">        grid_width: Ширина поля в клетках.</span>
+<span class="sd">        grid_height: Высота поля в клетках.</span>
+<span class="sd">        chrono_cost: Доля заряда, которую съедает один шаг отката.</span>
+<span class="sd">        chrono_refill: Доля заряда, которую возвращает съеденное яблоко.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">ticks_per_second</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">grid_width</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">grid_height</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">chrono_cost</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">chrono_refill</span><span class="p">:</span> <span class="nb">float</span></div>
+
+
+
+<span class="n">DIFFICULTIES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"easy"</span><span class="p">:</span> <span class="n">Difficulty</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"easy"</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"лёгкая"</span><span class="p">,</span>
+        <span class="n">ticks_per_second</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span>
+        <span class="n">grid_width</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+        <span class="n">grid_height</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+        <span class="n">chrono_cost</span><span class="o">=</span><span class="mf">0.05</span><span class="p">,</span>
+        <span class="n">chrono_refill</span><span class="o">=</span><span class="mf">0.45</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"normal"</span><span class="p">:</span> <span class="n">Difficulty</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"normal"</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"обычная"</span><span class="p">,</span>
+        <span class="n">ticks_per_second</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+        <span class="n">grid_width</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span>
+        <span class="n">grid_height</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span>
+        <span class="n">chrono_cost</span><span class="o">=</span><span class="mf">0.08</span><span class="p">,</span>
+        <span class="n">chrono_refill</span><span class="o">=</span><span class="mf">0.34</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="s2">"hard"</span><span class="p">:</span> <span class="n">Difficulty</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"hard"</span><span class="p">,</span>
+        <span class="n">title</span><span class="o">=</span><span class="s2">"высокая"</span><span class="p">,</span>
+        <span class="n">ticks_per_second</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span>
+        <span class="n">grid_width</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span>
+        <span class="n">grid_height</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span>
+        <span class="n">chrono_cost</span><span class="o">=</span><span class="mf">0.12</span><span class="p">,</span>
+        <span class="n">chrono_refill</span><span class="o">=</span><span class="mf">0.22</span><span class="p">,</span>
+    <span class="p">),</span>
+<span class="p">}</span>
+
+
+<div class="viewcode-block" id="get_difficulty">
+<a class="viewcode-back" href="../../api.html#game.settings.get_difficulty">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_difficulty</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Вернуть сложность по имени из командной строки.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: ``easy``, ``normal`` или ``hard``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Настройки сложности.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        KeyError: Если такого уровня нет.</span>
+<span class="sd">    """</span>
+
+    <span class="k">return</span> <span class="n">DIFFICULTIES</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="resolve_speed">
+<a class="viewcode-back" href="../../api.html#game.settings.resolve_speed">[документация]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">resolve_speed</span><span class="p">(</span><span class="n">difficulty</span><span class="p">,</span> <span class="n">speed</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Выбрать скорость хода.</span>
+
+<span class="sd">    Явно переданная скорость заменяет число из сложности.</span>
+<span class="sd">    Размер поля при этом остаётся от выбранной сложности.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        difficulty: Выбранный уровень.</span>
+<span class="sd">        speed: Ходов в секунду или ``None``, если игрок не задал флаг.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Сколько ходов змейка делает за секунду.</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="n">speed</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">difficulty</span><span class="o">.</span><span class="n">ticks_per_second</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">speed</span><span class="p">)</span></div>
+
+</pre></div>
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="../../index.html">Хронохвост</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+<p class="caption" role="heading"><span class="caption-text">Содержание</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../api.html">Модули</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="../../index.html">Documentation overview</a><ul>
+  <li><a href="../index.html">Код модуля</a><ul>
+  </ul></li>
+  </ul></li>
+</ul>
+</div>
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Быстрый поиск</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Искать" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2026, Danil Tragic.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 7.4.7</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 0.7.16</a>
+      
+    </div>
+
+    
+
+    
+  </body>
+</html>
